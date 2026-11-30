@@ -593,7 +593,7 @@ it:[
 ]
 };
 function qa21PlannerTranslate(raw,lang){
- const m=raw.match(/^ORV planning value: ([\\d,]+) actual ORV \\+ ([\\d,]+) Badge Chests × ([\\d,]+) ORV = ([\\d,]+) ORV available\\. ([\\d,]+) badge equivalents are supplied by your existing ORV inventory before any Badge Chest conversion\\. (.+?) ([\\d,]+) chests remain unconverted\\. This is a planning conversion, not physical ORV held\\. Existing ORV is always used first; Badge Chest conversion is only for any remaining shortfall and is capped at the selected Officer's target\\.$/);
+ const m=raw.match(/^ORV planning value: ([\d,]+) actual ORV \+ ([\d,]+) Badge Chests × ([\d,]+) ORV = ([\d,]+) ORV available\. ([\d,]+) badge equivalents are supplied by your existing ORV inventory before any Badge Chest conversion\. (.+?) ([\d,]+) chests remain unconverted\. This is a planning conversion, not physical ORV held\. Existing ORV is always used first; Badge Chest conversion is only for any remaining shortfall and is capped at the selected Officer's target\.$/);
  if(!m)return null;
  const [,direct,converted,rate,total,equivalents,need,unused]=m;
  let recommendation='';
@@ -604,7 +604,7 @@ function qa21PlannerTranslate(raw,lang){
    it:'Le ORV già possedute, insieme ai badge già disponibili, sono sufficienti per raggiungere l’obiettivo di badge di questo Ufficiale. Azione consigliata: usa le ORV esistenti; non convertire alcuna Cassa Badge.'
   })[lang];
  }else{
-  let n=need.match(/After using existing ORV first, ([\\d,]+) Badge Chests would be needed to cover the remaining target, but only ([\\d,]+) are available; all available chests are converted\\./);
+  let n=need.match(/After using existing ORV first, ([\d,]+) Badge Chests would be needed to cover the remaining target, but only ([\d,]+) are available; all available chests are converted\./);
   if(n){
    recommendation=({
     fr:`Après utilisation des ORV existants, ${n[1]} coffres de badges seraient nécessaires pour couvrir le déficit restant, mais seuls ${n[2]} sont disponibles ; tous les coffres disponibles seront convertis.`,
@@ -612,7 +612,7 @@ function qa21PlannerTranslate(raw,lang){
     it:`Dopo aver usato prima le ORV esistenti, servirebbero ${n[1]} Casse Badge per coprire il fabbisogno residuo, ma ne sono disponibili solo ${n[2]}; tutte le casse disponibili verranno convertite.`
    })[lang];
   }else{
-   n=need.match(/After using existing ORV first, convert only ([\\d,]+) of the ([\\d,]+) available Badge Chests to cover the remaining target\\./);
+   n=need.match(/After using existing ORV first, convert only ([\d,]+) of the ([\d,]+) available Badge Chests to cover the remaining target\./);
    if(!n)return null;
    recommendation=({
     fr:`Après utilisation des ORV existants, convertissez uniquement ${n[1]} des ${n[2]} coffres de badges disponibles pour couvrir le déficit restant.`,
