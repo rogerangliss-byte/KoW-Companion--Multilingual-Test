@@ -33,7 +33,7 @@ test('residual translations run before generic and glossary translation can frag
 });
 
 test('runtime cache key is advanced for the residual translation fix', () => {
-  assert.match(boot, /CORE_CACHE='v470-i18n-core-23-fix5'/);
+  assert.match(boot, /CORE_CACHE='v470-i18n-core-23-fix6'/);
 });
 
 test('QA21 report download filename uses a valid ISO UTC timestamp', () => {
