@@ -236,9 +236,7 @@ function targetedTranslate(raw,lang){
  [/^Use the Planner to compare your current saved Officers and Inventory against projected future Officer sessions, including expected resources for one or two future Officers\.$/,['Utilisez le Planificateur pour comparer vos officiers enregistrés et votre inventaire actuels aux futures sessions d’officiers prévues, y compris les ressources attendues pour un ou deux futurs officiers.','Verwende den Planer, um deine gespeicherten Offiziere und dein aktuelles Inventar mit geplanten zukünftigen Offizierssitzungen zu vergleichen, einschließlich der erwarteten Ressourcen für einen oder zwei zukünftige Offiziere.','Usa il Pianificatore per confrontare gli Ufficiali salvati e l’Inventario attuali con le future sessioni previste, incluse le risorse attese per uno o due Ufficiali futuri.']],
  [/^Advanced Future Officer Planning:$/,['Planification avancée des futurs officiers :','Erweiterte Planung zukünftiger Offiziere:','Pianificazione avanzata dei futuri Ufficiali:']],
  [/^Forecast only — actual release costs should replace the estimate when published\.$/,['Prévision uniquement — les coûts réels de sortie remplaceront cette estimation lors de leur publication.','Nur eine Prognose — sobald die tatsächlichen Veröffentlichungskosten bekannt sind, ersetzen sie diese Schätzung.','Solo previsione — i costi effettivi sostituiranno questa stima quando saranno pubblicati.']]
- ];
-
- // QA21 follow-up: translate the new SRV readiness and potential-star Planner readouts.
+  // QA21 follow-up: translate the new SRV readiness and potential-star Planner readouts.
  [/^SRV allocated to meet Star target:$/,['SRV affectés à l’objectif d’étoiles :','Für das Sternziel zugewiesene SRV:','SRV assegnati per raggiungere l’obiettivo Stelle:']],
  [/^SRV available for potential Exclusive Stars:$/,['SRV disponibles pour obtenir des étoiles exclusives potentielles :','SRV für mögliche Exklusivsterne verfügbar:','SRV disponibili per ottenere potenziali Stelle esclusive:']],
  [/^SRV: SHORT ([\d,]+)$/,['SRV : MANQUE $1','SRV: FEHLEN $1','SRV: MANCANO $1']],
@@ -259,7 +257,9 @@ function targetedTranslate(raw,lang){
   'Zusätzliche ORV für fehlende Abzeichen: $1 PROGNOSE ($2 pro Abzeichen) · SRV: $3 PROGNOSE ($4 pro Exklusivstern)',
   'ORV aggiuntivi per il deficit di Badge: $1 PREVISIONE ($2 per Badge) · SRV: $3 PREVISIONE ($4 per Stella esclusiva)'
  ]],
- for(const [rx,values] of rules){const m=rx.exec(raw);if(m)return raw.replace(rx,values[idx]);}
+ ];
+
+for(const [rx,values] of rules){const m=rx.exec(raw);if(m)return raw.replace(rx,values[idx]);}
  const fragments={
   'Officer Badges':['insignes d’officier','Offiziersabzeichen','Badge Ufficiale'],
   'Officer Badge':['insigne d’officier','Offiziersabzeichen','Badge Ufficiale'],
