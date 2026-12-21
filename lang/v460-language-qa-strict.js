@@ -108,11 +108,20 @@ function unchangedFromEnglish(code,baseline){
  return [...new Set(out)];
 }
 async function build(){
- const ready=await waitForRuntime();
- if(ready.active_language!=='en')throw new Error('Multilingual setup failure: expected English baseline before QA. Diagnostics: '+JSON.stringify(ready));
+ await waitForRuntime();
  const original=lang(),results={};
+ // A saved user language (for example French) is valid startup state.
+ // QA establishes its own English comparison baseline before scanning.
  setLang('en');
-  await settle();
+ await settle();
+ const baselineState=runtime();
+ if(baselineState.runtime_version!=='v470-i18n-core-24'||
+    baselineState.active_language!=='en'||
+    baselineState.language_attribute!=='en'||
+    baselineState.selector_value!=='en'){
+   setLang(original);
+   throw new Error('Multilingual setup failure: QA could not establish the English baseline. Diagnostics: '+JSON.stringify(baselineState));
+ }
  const baseline=renderedSnapshot();
  for(const L of LANGS){
    setLang(L.code);
