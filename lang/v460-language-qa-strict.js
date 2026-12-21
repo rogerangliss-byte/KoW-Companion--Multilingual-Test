@@ -99,7 +99,7 @@ function unchangedFromEnglish(code,baseline){
      if(x==='Janvier — S8 Infanterie')continue; // French source label; already localized in the English baseline.
      if(!/[A-Za-z]{2}/.test(x))continue;
      if(['GODS OF WAR 371','English','Français','Deutsch','Italiano','XP','ORV','SRV','CSV','MAX','MAXED','KoW Companion'].includes(x)||/^v4\.7\.0 LIVE$/.test(x)||/^S\d+\s+[A-Z][A-Za-zÀ-ÖØ-öø-ÿ' .-]+(?:\s+\(100%\))?\s*·?$/.test(x))continue;
-     const officerNames=[...document.querySelectorAll('#officerSelect option')].map(o=>String(o.textContent||'').trim());
+     const officerNames=Array.from(document.querySelectorAll('#officerSelect option')).map(o=>String(o.textContent||'').trim());
      if(officerNames.includes(x)||/^Original\s+[A-Z]/.test(x)||/^officer-portraits\//i.test(x))continue;
      const words=(x.match(/[A-Za-z]+/g)||[]);
      if(words.length>=2)out.push(`${id}: ${x}`);
@@ -108,6 +108,8 @@ function unchangedFromEnglish(code,baseline){
  return [...new Set(out)];
 }
 async function build(){
+ let qaStage='waiting for multilingual runtime';
+ try {
  await waitForRuntime();
  const results={};
  // A saved user language (for example French) is valid startup state.
@@ -122,13 +124,17 @@ async function build(){
    setLang('en');
    throw new Error('Multilingual setup failure: QA could not establish the English baseline. Diagnostics: '+JSON.stringify(baselineState));
  }
+ qaStage='capturing English baseline';
  const baseline=renderedSnapshot();
  for(const L of LANGS){
+   qaStage='activating '+L.label;
    setLang(L.code);
    await settle();
    const runtimeState=runtime();
    if(runtimeState.runtime_version!=='v470-i18n-core-24'||runtimeState.active_language!==L.code||runtimeState.language_attribute!==L.code||runtimeState.selector_value!==L.code){setLang('en');throw new Error('Language activation failed for '+L.label+'. No QA results were accepted. Diagnostics: '+JSON.stringify(runtimeState));}
+   qaStage='scanning '+L.label+' UI roots';
    const roots=ROOTS.map(id=>scanRoot(L.code,id));
+   qaStage='checking '+L.label+' translations and dynamic text';
    const cov=coverage(L.code);
    const bleed=roots.flatMap(r=>r.english_bleed.map(x=>`${r.root}: ${x.text}`));
    const broken=roots.flatMap(r=>r.broken_text.map(x=>`${r.root}: ${x.text}`));
@@ -144,6 +150,7 @@ async function build(){
    const dyn=dynamicAudit(L.code);
    const dq=dictQuality(L.code);
    const ha=helpAudit(L.code);
+   qaStage='comparing '+L.label+' against English baseline';
    const unchanged=unchangedFromEnglish(L.code,baseline);
    results[L.label]={
      runtime:runtimeState,
@@ -165,6 +172,7 @@ async function build(){
    };
  }
  // Leave the application in English after QA; do not restore a stale saved language.
+ qaStage='restoring English after audit';
  setLang('en');
  await settle();
  return{
@@ -178,6 +186,10 @@ async function build(){
    ui_integrity:integrity(),
    results
  };
+ } catch(err) {
+   setLang('en');
+   throw new Error('QA21 stage ['+qaStage+']: '+String(err&&err.message||err)+(err&&err.stack?' | '+String(err.stack).split('\\n').slice(0,4).join(' | '):''));
+ }
 }
 function reportFilename(date=new Date()){const stamp=date.toISOString().replace(/[:.]/g,'-');return `KoW-Language-QA21-Multilingual-Test-v4.7.0-${stamp}.json`}
 function download(rep){const b=new Blob([JSON.stringify(rep,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=reportFilename();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
