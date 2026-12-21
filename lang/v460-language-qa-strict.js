@@ -109,7 +109,7 @@ function unchangedFromEnglish(code,baseline){
 }
 async function build(){
  await waitForRuntime();
- const original=lang(),results={};
+ const results={};
  // A saved user language (for example French) is valid startup state.
  // QA establishes its own English comparison baseline before scanning.
  setLang('en');
@@ -119,7 +119,7 @@ async function build(){
     baselineState.active_language!=='en'||
     baselineState.language_attribute!=='en'||
     baselineState.selector_value!=='en'){
-   setLang(original);
+   setLang('en');
    throw new Error('Multilingual setup failure: QA could not establish the English baseline. Diagnostics: '+JSON.stringify(baselineState));
  }
  const baseline=renderedSnapshot();
@@ -127,7 +127,7 @@ async function build(){
    setLang(L.code);
    await settle();
    const runtimeState=runtime();
-   if(runtimeState.runtime_version!=='v470-i18n-core-24'||runtimeState.active_language!==L.code||runtimeState.language_attribute!==L.code||runtimeState.selector_value!==L.code){setLang(original);throw new Error('Language activation failed for '+L.label+'. No QA results were accepted. Diagnostics: '+JSON.stringify(runtimeState));}
+   if(runtimeState.runtime_version!=='v470-i18n-core-24'||runtimeState.active_language!==L.code||runtimeState.language_attribute!==L.code||runtimeState.selector_value!==L.code){setLang('en');throw new Error('Language activation failed for '+L.label+'. No QA results were accepted. Diagnostics: '+JSON.stringify(runtimeState));}
    const roots=ROOTS.map(id=>scanRoot(L.code,id));
    const cov=coverage(L.code);
    const bleed=roots.flatMap(r=>r.english_bleed.map(x=>`${r.root}: ${x.text}`));
@@ -164,7 +164,9 @@ async function build(){
      per_root:roots
    };
  }
- setLang(original);
+ // Leave the application in English after QA; do not restore a stale saved language.
+ setLang('en');
+ await settle();
  return{
    generated_at:new Date().toISOString(),
    runtime_loaded:runtime(),
