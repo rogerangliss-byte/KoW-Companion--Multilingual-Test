@@ -50,3 +50,8 @@ test('QA21 report download filename uses a valid ISO UTC timestamp', () => {
   assert.match(qaRunner, /a\.download=reportFilename\(\)/);
   assert.doesNotMatch(qaRunner, /\$\{new Date\(\)\}\.toISOString/);
 });
+
+test('QA21 establishes an English baseline even when the saved language is not English', () => {
+  assert.match(qaRunner, /const original=lang\(\),results=\{\};[\s\S]*?setLang\('en'\);[\s\S]*?const baselineState=runtime\(\)/);
+  assert.doesNotMatch(qaRunner, /expected English baseline before QA/);
+});
