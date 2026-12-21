@@ -1,4 +1,4 @@
-const CACHE='occ-multilingual-test-v4.7.0-20261221-r20';
+const CACHE='occ-multilingual-test-v4.7.0-20261221-r21';
 self.addEventListener('install',event=>{self.skipWaiting();});
 self.addEventListener('activate',event=>{
   event.waitUntil(
