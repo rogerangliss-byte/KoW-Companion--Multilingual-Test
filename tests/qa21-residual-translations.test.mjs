@@ -56,3 +56,8 @@ test('QA21 leaves the application in English after completing its four-language 
   assert.match(qaRunner, /Leave the application in English after QA[\s\S]*?setLang\('en'\);\s*await settle\(\);/);
   assert.doesNotMatch(qaRunner, /setLang\(original\)/);
 });
+
+test('targeted translation rules keep the forecast-only rule separate from QA21 additions', () => {
+  const line = core.split('\\n').find(x => x.includes('Forecast only — actual release costs should replace the estimate when published.'));
+  assert.ok(line && line.trimEnd().endsWith(']],'));
+});
