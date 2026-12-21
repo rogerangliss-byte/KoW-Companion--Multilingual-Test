@@ -237,6 +237,28 @@ function targetedTranslate(raw,lang){
  [/^Advanced Future Officer Planning:$/,['Planification avancée des futurs officiers :','Erweiterte Planung zukünftiger Offiziere:','Pianificazione avanzata dei futuri Ufficiali:']],
  [/^Forecast only — actual release costs should replace the estimate when published\.$/,['Prévision uniquement — les coûts réels de sortie remplaceront cette estimation lors de leur publication.','Nur eine Prognose — sobald die tatsächlichen Veröffentlichungskosten bekannt sind, ersetzen sie diese Schätzung.','Solo previsione — i costi effettivi sostituiranno questa stima quando saranno pubblicati.']]
  ];
+
+ // QA21 follow-up: translate the new SRV readiness and potential-star Planner readouts.
+ [/^SRV allocated to meet Star target:$/,['SRV affectés à l’objectif d’étoiles :','Für das Sternziel zugewiesene SRV:','SRV assegnati per raggiungere l’obiettivo Stelle:']],
+ [/^SRV available for potential Exclusive Stars:$/,['SRV disponibles pour obtenir des étoiles exclusives potentielles :','SRV für mögliche Exklusivsterne verfügbar:','SRV disponibili per ottenere potenziali Stelle esclusive:']],
+ [/^SRV: SHORT ([\d,]+)$/,['SRV : MANQUE $1','SRV: FEHLEN $1','SRV: MANCANO $1']],
+ [/^January • NEXT$/,['Janvier • SUIVANT','Januar • ALS NÄCHSTES','Gennaio • PROSSIMO']],
+ [/^December • CURRENT$/,['Décembre • ACTUEL','Dezember • AKTUELL','Dicembre • ATTUALE']],
+ [/^Potential Exclusive Stars show all whole stars that held SRV could obtain at the forecast rate, even when the Star target is already met\. SRV allocated to the target is shown separately\. Potential stars are forecast only and are not added to Stars held or readiness\. Preview only\. Inventory has not been changed\. Skill Badge costs are included in the Officer Badge total and ORV calculation\. Future ORV\/SRV figures remain FORECAST until published\.$/,[
+  'Les étoiles exclusives potentielles indiquent le nombre total d’étoiles entières que les SRV détenus permettraient d’obtenir au taux prévisionnel, même lorsque l’objectif d’étoiles est déjà atteint. Les SRV affectés à l’objectif sont indiqués séparément. Ces étoiles potentielles sont une prévision et ne sont pas ajoutées aux étoiles détenues ni au niveau de préparation. Aperçu uniquement : l’inventaire n’a pas été modifié. Le coût des badges de compétence est inclus dans le total des insignes d’officier et dans le calcul ORV. Les valeurs ORV/SRV futures restent des PRÉVISIONS jusqu’à leur publication.',
+  'Potenzielle Exklusivsterne zeigen alle ganzen Sterne, die mit den vorhandenen SRV zum Prognosekurs erworben werden könnten, auch wenn das Sternziel bereits erreicht ist. Die dem Ziel zugewiesenen SRV werden separat ausgewiesen. Potenzielle Sterne sind Prognosen und werden weder zu den vorhandenen Sternen noch zur Bereitschaft hinzugezählt. Nur eine Vorschau: Das Inventar wurde nicht geändert. Die Kosten für Fertigkeitsabzeichen sind im Gesamtbedarf an Offiziersabzeichen und in der ORV-Berechnung enthalten. Zukünftige ORV-/SRV-Werte bleiben bis zur Veröffentlichung PROGNOSEN.',
+  'Le Stelle esclusive potenziali mostrano tutte le stelle intere ottenibili con gli SRV posseduti al tasso previsto, anche quando l’obiettivo Stelle è già raggiunto. Gli SRV assegnati all’obiettivo sono indicati separatamente. Le stelle potenziali sono previsioni e non vengono aggiunte alle Stelle possedute né al livello di preparazione. Solo un’anteprima: l’Inventario non è stato modificato. I costi dei Badge abilità sono inclusi nel totale dei Badge Ufficiale e nel calcolo ORV. I valori futuri ORV/SRV restano PREVISIONI fino alla pubblicazione.'
+ ]],
+ [/^([\d,]+) \/ ([\d,]+) FORECAST \(([\d,]+) per Exclusive Star\) — ([\d.]+)% readiness ·$/,[
+  '$1 / $2 PRÉVISION ($3 par étoile exclusive) — préparation : $4 % ·',
+  '$1 / $2 PROGNOSE ($3 pro Exklusivstern) — Bereitschaft: $4 % ·',
+  '$1 / $2 PREVISIONE ($3 per Stella esclusiva) — preparazione: $4% ·'
+ ]],
+ [/^Additional ORV for badge shortfall: ([\d,]+) FORECAST \(([\d,]+) per badge\) · SRV: ([\d,]+) FORECAST \(([\d,]+) per Exclusive Star\)$/,[
+  'ORV supplémentaires pour le déficit d’insignes : $1 PRÉVISION ($2 par insigne) · SRV : $3 PRÉVISION ($4 par étoile exclusive)',
+  'Zusätzliche ORV für fehlende Abzeichen: $1 PROGNOSE ($2 pro Abzeichen) · SRV: $3 PROGNOSE ($4 pro Exklusivstern)',
+  'ORV aggiuntivi per il deficit di Badge: $1 PREVISIONE ($2 per Badge) · SRV: $3 PREVISIONE ($4 per Stella esclusiva)'
+ ]],
  for(const [rx,values] of rules){const m=rx.exec(raw);if(m)return raw.replace(rx,values[idx]);}
  const fragments={
   'Officer Badges':['insignes d’officier','Offiziersabzeichen','Badge Ufficiale'],
